@@ -1,0 +1,374 @@
+
+/* Navbar */
+.header {
+    position: fixed; /* Fixe le header en haut */
+    top: 0;
+    left: 0;
+    width: 100%; /* Utilisez 100% pour la largeur complète */
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* Assure que le header est au-dessus des autres éléments */
+}
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #720586, #C01C8A); /* Dégradé violet à rose */
+    color: #ffffff;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+    background: linear-gradient(135deg, #C01C8A, #720586); /* Inverser le dégradé au survol */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-logo img {
+    height: 50px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    mask-image: radial-gradient(circle, black 50%, rgba(0, 0, 0, 0) 70%);
+}
+
+.navbar-logo img:hover {
+    transform: rotate(360deg);
+    filter: brightness(1.2);
+}
+
+.navbar-links {
+    display: flex;
+    list-style: none;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.navbar-links li {
+    position: relative;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: #ffffff; /* Ligne d'accent blanche */
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1); /* Effet de survol léger */
+}
+
+.nav-link:hover::before {
+    transform: translateX(-50%) scaleX(1);
+    transform-origin: bottom left;
+}
+
+.nav-button {
+    background: linear-gradient(45deg, #C01C8A, #720586); /* Dégradé rose à violet */
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    border-style: dotted;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.nav-button:hover {
+    background: linear-gradient(45deg, #720586, #C01C8A); /* Inverser le dégradé au survol */
+    transform: scale(1.05);
+}
+
+/* Hamburger Menu */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    background-color: #ffffff;
+    height: 3px;
+    width: 25px;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+    }
+    .nav-link {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .nav-button {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 50%;
+        text-align: center;
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-toggle {
+        display: flex;
+    }
+}
+/* Animation pour le bouton hamburger */
+.navbar-toggle.active span:nth-child(1) {
+    transform: rotate(50deg) translate(8px, 10px);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+    transform: rotate(-50deg) translate(5px, -8px);
+}
+
+/* Body Styles */
+/* Réinitialisation de base */
+/* Style Global de la Page */
+/* Global Styles */
+/* /* Style Global */
+ body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #6A0572, #C01C8A, #720586);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+} 
+
+
+.section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 20px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 1000px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px); /* Add blur effect for a frosted glass look */
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(-20px) translateX(20px);
+    }
+}
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 3s;
+}
+/* Texte et Bouton */
+.content {
+    flex: 1;
+    padding-right: 50px;
+    color: #fff;
+}
+
+.title {
+    margin-bottom: 20px;
+    color: #c500e8;
+    font-size: 55px;
+    font-family: 'Lora', serif;
+    text-shadow: 0 4px 6px rgb(0, 0, 0); /* Ombre portée */
+    animation: textBounce 1.5s ease-in-out infinite alternate;
+}
+
+.text {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    font-family: 'Lora', serif;
+    animation: fadeInText 2s ease-in-out;
+}
+
+.button {
+    border: none;
+    background: linear-gradient(135deg, #720586, #C01C8A);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    font-size: larger;
+    transition: background 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #C01C8A, #720586);
+}
+
+/* Image Cercle avec Animation */
+.image-circle {
+    flex: 0.8;
+    max-width: 300px;
+    position: relative;
+    animation: imageFloat 6s ease-in-out infinite;
+}
+
+.image-circle img {
+    width: 100%;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes textBounce {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes imageFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .section {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .content {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .image-circle {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+    .button {
+        padding: 12px 30px; /* Réduit la taille du padding pour les petits écrans */
+        font-size: 1rem; /* Ajuste la taille de la police pour plus de lisibilité */
+        border-radius: 40px; /* Ajuste le rayon des coins pour s'adapter mieux sur les petits écrans */
+    }
+}  

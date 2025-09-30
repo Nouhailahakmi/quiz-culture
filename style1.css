@@ -1,0 +1,412 @@
+/* Styles généraux du body pour l'espacement */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #f83bcf, #0f0f12);
+    color: #302930;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Assure que le body prend au moins la hauteur de la fenêtre */
+}
+
+/* Conteneur principal avec padding pour éviter le masquage par le header */
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    margin: 130px auto 20px auto; /* Ajustez le margin-top pour le padding du header */
+    /* Assurez-vous que le conteneur est bien centré */
+}
+
+/* Styles pour les éléments du quiz */
+#container_quiz {
+    text-align: center;
+    font-family: 'serif';
+    font-size: 15px;
+    color: #302930;
+}
+
+/* Style pour les boutons dans le conteneur du quiz */
+#container_quiz button {
+    width: 80%;
+    margin-bottom: 10px;
+}
+
+/* Styles pour le titre */
+.title {
+    font-family: 'serif';
+    font-size: 32px;
+    color: #980059e6;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Styles pour les boutons */
+button {
+    background-color: #980059e6;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: block;
+    margin: 20px auto;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+button:hover {
+    background-color: #a000a6;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    background-color: #cccccc;
+}
+
+/* Animation */
+@keyframes animate {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(800px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.deco span {
+    position: fixed;
+    top: -120px;
+    height: 50px;
+    width: 50px;
+    z-index: -1;
+    animation: animate 10s linear infinite;
+}
+
+.deco span:nth-child(1) {
+    left: 60px;
+    animation-delay: 0.6s;
+    border: 5px solid cyan;
+}
+
+.deco span:nth-child(2) {
+    left: 60%;
+    animation-delay: 3s;
+    width: 60px;
+    height: 60px;
+    background: #ff4293;
+}
+
+.deco span:nth-child(3) {
+    left: 20%;
+    animation-delay: 2s;
+    border: 5px solid #fff;
+}
+
+.deco span:nth-child(4) {
+    left: 30%;
+    animation-delay: 5s;
+    width: 80px;
+    height: 80px;
+    background: #befb46;
+}
+
+.deco span:nth-child(5) {
+    left: 40%;
+    animation-delay: 1s;
+    border: 5px solid #ff4293;
+}
+
+.deco span:nth-child(6) {
+    left: 50%;
+    animation-delay: 7s;
+    border: 5px solid deepskyblue;
+}
+
+.deco span:nth-child(7) {
+    left: 60%;
+    animation-delay: 6s;
+    width: 100px;
+    height: 100px;
+    background: #ffd59e;
+}
+
+.deco span:nth-child(8) {
+    left: 70%;
+    animation-delay: 8s;
+    border: 5px solid #befb46;
+}
+
+.deco span:nth-child(9) {
+    left: 80%;
+    animation-delay: 6s;
+    width: 90px;
+    height: 90px;
+    background: cyan;
+}
+
+.deco span:nth-child(10) {
+    left: 90%;
+    animation-delay: 4s;
+    border: 5px solid #fff;
+}
+
+/* Styles pour les réponses correctes et incorrectes */
+.correct {
+    background-color: #4CAF50; /* Vert */
+    color: white;
+}
+
+.incorrect {
+    background-color: #f44336; /* Rouge */
+    color: white;
+}
+
+#container_quiz button.correct {
+    background-color: #00b306; /* Vert */
+    color: white;
+}
+
+#container_quiz button.incorrect {
+    background-color: #d00e00; /* Rouge */
+    color: white;
+}
+
+/* Styles pour le footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-family: 'cambria';
+    font-size: 15px;
+}
+
+/* Styles pour le chronomètre */
+.div_chronometre {
+    background-color: #d5a6b6;
+    width: 50px;
+    border-radius: 30px 15px 30px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 5px;
+    margin-left: 310px;
+}
+
+/* Styles pour le nombre de question */
+.nombre_question {
+    display: flex;
+    align-items: center;
+}
+
+.nombre_de_question span {
+    margin-right: 280px;
+}
+
+.header {
+    position: fixed; /* Fixe le header en haut */
+    top: 0;
+    left: 0;
+    width: 100%; /* Utilisez 100% pour la largeur complète */
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* Assure que le header est au-dessus des autres éléments */
+}
+.navbar-center {
+    flex: 2;
+    text-align: center;
+}
+.navbar {
+    display: flex;
+    justify-content: center; /* Centre le contenu de la navbar */
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #720586, #C01C8A); /* Dégradé violet à rose */
+    color: #ffffff;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+    background: linear-gradient(135deg, #C01C8A, #720586); /* Inverser le dégradé au survol */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-logo {
+    flex: 1; /* Ensures the logo stays on the left */
+}
+
+.navbar-logo img {
+    height: 50px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    mask-image: radial-gradient(circle, black 50%, rgba(0, 0, 0, 0) 70%);
+}
+
+.navbar-logo img:hover {
+    transform: rotate(360deg);
+    filter: brightness(1.2);
+}
+
+.navbar-user-info {
+    flex: 2; /* Takes up more space to center the greeting text */
+    text-align: center; /* Centers the text */
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size: 25px;
+}
+
+.navbar-links {
+    display: flex;
+    list-style: none;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.navbar-links li {
+    position: relative;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: #ffffff; /* Ligne d'accent blanche */
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover::before {
+    transform: translateX(-50%) scaleX(1);
+    transform-origin: bottom left;
+}
+
+.nav-button {
+    background: linear-gradient(45deg, #e036a8, #720586); /* Dégradé rose à violet */
+    border-style:dotted;
+    color: white;
+    border-radius: 30px ;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 16px;
+    text-decoration: none;
+    margin-right: 70px; 
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.nav-button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.nav-button:hover {
+    background: linear-gradient(45deg, #720586, #C01C8A);
+    transform: scale(1.05);
+}
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    background-color: #ffffff;
+    height: 3px;
+    width: 25px;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+    }
+    .nav-link {
+        margin-right: 0;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .nav-button {
+        padding: 8px 15px;
+        font-size: 17px;
+    }
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 50%;
+        text-align: center;
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-toggle {
+        display: flex;
+        flex: 1;
+    }
+    .container {
+        width: 90%;
+    }
+    .div_chronometre {
+        margin-left: 250px;
+    }
+}
+.navbar-toggle.active span:nth-child(1) {
+    transform: rotate(50deg) translate(8px, 10px);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+    transform: rotate(-50deg) translate(5px, -8px);
+}
